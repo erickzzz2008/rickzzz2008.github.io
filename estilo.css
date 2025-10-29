@@ -1,0 +1,534 @@
+/* ================================================= */
+/* 1. ESTILOS BASE Y TIPOGRAFÍA          */
+/* ================================================= */
+
+:root {
+  /* Paleta de Colores MODERNOS (Azul Marino + Naranja de Acento) */
+  --color-principal: #004c99; /* Azul Marino Profundo (Corporativo) */
+  --color-secundario: #28a745; /* Verde (Se mantiene para subtítulos) */
+  --color-fondo-claro: #f8f9fa; /* Fondo general muy claro */
+  --color-fondo-oscuro: #2c3e50; /* Gris Azulado (Sidebar, más sofisticado) */
+  --color-texto: #212529; /* Gris oscuro para texto */
+  --color-acento: #ff8c00; /* Naranja Oscuro (Acento en títulos/borders) */
+  --color-borde: #dee2e6;
+  --color-hover: #0056b3;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Georgia, serif; 
+}
+
+body {
+  display: flex;
+  background-color: var(--color-fondo-claro);
+  color: var(--color-texto);
+  min-height: 100vh;
+}
+
+/* ================================================= */
+/* 2. ENCABEZADO (HEADER)                */
+/* ================================================= */
+
+header {
+  background-color: var(--color-principal);
+  color: white;
+  padding: 15px 20px;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2); 
+}
+
+/* ================================================= */
+/* 3. BARRA LATERAL (SIDEBAR)            */
+/* ================================================= */
+
+#sidebar {
+  width: 280px; 
+  min-width: 280px;
+  background-color: var(--color-fondo-oscuro);
+  color: white;
+  padding-top: 80px; 
+  position: fixed;
+  height: 100%;
+  overflow-y: auto;
+  transition: transform 0.3s ease;
+  z-index: 999;
+}
+
+#sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+#sidebar ul li a {
+  display: block;
+  padding: 12px 15px;
+  text-decoration: none;
+  color: #adb5bd; 
+  font-size: 0.95rem;
+  border-bottom: 1px solid #495057; 
+  transition: background-color 0.2s, color 0.2s;
+  line-height: 1.2; 
+}
+
+#sidebar ul li a:hover {
+  background-color: var(--color-principal); 
+  color: white;
+  font-weight: bold;
+}
+
+/* Estilo del botón de menú (hamburguesa) - OCULTO EN ESCRITORIO */
+#menu-btn {
+  display: none;
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  background-color: var(--color-acento); 
+  color: var(--color-texto); 
+  border: none;
+  padding: 8px 12px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  z-index: 1001;
+  border-radius: 5px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ================================================= */
+/* 4. CONTENIDO PRINCIPAL (MAIN)         */
+/* ================================================= */
+
+main {
+  flex-grow: 1;
+  margin-left: 280px; 
+  padding-top: 80px; 
+}
+
+main section {
+  display: none;
+  padding: 30px;
+  background-color: white;
+  min-height: calc(100vh - 80px);
+  margin: 15px; 
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08); 
+  border-left: none; 
+}
+
+main section.active {
+  display: block;
+}
+
+/* Estilo de la Portada */
+#portada {
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  min-height: calc(100vh - 80px); 
+  padding: 0; 
+  text-align: center;
+  margin: 0; 
+  border-radius: 0; 
+  box-shadow: none; 
+  
+  background: linear-gradient(135deg, var(--color-principal) 0%, #1a73e8 100%); 
+  color: white; 
+}
+
+.hero-content {
+    max-width: 800px;
+    padding: 40px;
+    background-color: rgba(0, 0, 0, 0.3); 
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); 
+    animation: fadeIn 1.5s ease-out; 
+}
+
+#portada h1 {
+  font-size: 4.5rem; 
+  font-family: 'Helvetica Neue', sans-serif;
+  font-weight: 900; 
+  color: var(--color-acento); 
+  margin-bottom: 20px;
+  letter-spacing: 2px; 
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5); 
+}
+
+#portada p {
+  font-size: 1.5rem; 
+  color: white;
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Animación de entrada para el contenido del hero */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* Estilo de los títulos de contenido */
+main section h2 {
+  color: var(--color-principal);
+  border-bottom: 3px solid var(--color-acento);
+  padding-bottom: 8px; 
+  margin-bottom: 30px; 
+  font-size: 2.2rem;
+  font-family: 'Helvetica Neue', sans-serif;
+  font-weight: 700;
+}
+
+main section h3 {
+  color: var(--color-principal); 
+  margin-top: 30px;
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+  font-family: 'Helvetica Neue', sans-serif;
+  font-weight: 500;
+  border-left: 5px solid var(--color-secundario); 
+  padding-left: 10px;
+}
+
+/* Párrafos en secciones */
+main section p {
+  line-height: 1.7; 
+  margin-bottom: 15px;
+}
+
+/* ESTILOS DEL BOTÓN DE REVISTA */
+.revista-btn {
+    display: inline-block;
+    background-color: var(--color-acento); /* Naranja de acento */
+    color: var(--color-texto); /* Texto oscuro para contraste */
+    text-decoration: none;
+    font-weight: bold;
+    padding: 12px 25px;
+    border-radius: 5px;
+    /* Quitamos los márgenes verticales que tenía, ya que el contenedor padre se encargará de esto */
+    font-size: 1rem;
+    letter-spacing: 1px;
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.revista-btn:hover {
+    background-color: #ffaa33; /* Tono más claro al pasar el ratón */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* NUEVO: Contenedor para centrar el botón al final de la sección */
+.boton-final-seccion {
+    text-align: center; 
+    margin-top: 30px; 
+    padding-top: 20px;
+    border-top: 1px dashed var(--color-borde);
+}
+
+
+/* ================================================= */
+/* 5. ESTILOS ESPECÍFICOS DE SECCIONES   */
+/* ================================================= */
+
+/* NUEVO: Contenedor para la imagen principal de la sección */
+.cabecera-img-contenedor {
+    margin-bottom: 30px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.cabecera-img-contenedor img {
+    width: 100%;
+    height: 350px; /* Altura de imagen de cabecera en escritorio */
+    object-fit: cover;
+    display: block;
+}
+
+
+/* Contenedores de Imágenes (usados en la sección Cultura) */
+.contenedor-img {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    margin-bottom: 25px;
+    align-items: flex-start;
+    border-bottom: 1px dashed var(--color-borde);
+    padding-bottom: 20px;
+}
+
+.contenedor-img img {
+    /* Estilo de la imagen de galería */
+    width: 100%; 
+    height: 250px; /* Altura ajustada para la galería de cultura */
+    object-fit: cover;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    flex-grow: 1; 
+    flex-basis: 100%;
+}
+
+.contenedor-img h4, .contenedor-img article {
+    display: none; /* Oculta títulos y artículo */
+}
+
+
+/* Tarjetas generales (sistemas, scamper, etc.) */
+.tarjeta-sistema,
+.cuadro,
+.card-mov,
+.item-scamper {
+  flex: 1 1 300px;
+  background-color: #fcfcfc; 
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  border-top: 5px solid var(--color-acento); 
+  transition: transform 0.3s;
+}
+
+.tarjeta-sistema:hover,
+.cuadro:hover,
+.card-mov:hover,
+.item-scamper:hover {
+    transform: translateY(-3px);
+}
+
+/* Tablas */
+th {
+  background-color: var(--color-principal);
+  color: white;
+  font-weight: bold;
+  border: 1px solid var(--color-principal) !important;
+}
+
+/* ================================================= */
+/* 6. RESPONSIVE DESIGN (MÓVIL)          */
+/* ================================================= */
+
+@media (max-width: 992px) {
+  /* Ocultar barra lateral por defecto en móvil */
+  #sidebar {
+    transform: translateX(-100%);
+    width: 280px;
+    padding-top: 60px; 
+  }
+
+  /* Mostrar barra lateral cuando tiene la clase 'active' */
+  #sidebar.active {
+    transform: translateX(0);
+  }
+
+  /* El contenido principal ocupa todo el ancho */
+  main {
+    margin-left: 0;
+    padding-top: 60px; 
+  }
+
+  header {
+    padding: 10px 15px; 
+  }
+
+  /* Mostrar el botón de menú */
+  #menu-btn {
+    display: block; 
+    top: 10px; 
+  }
+
+  /* Ocultar el botón de menú cuando el sidebar está activo para evitar superposición */
+  #sidebar.active + #menu-btn {
+      display: none;
+  }
+
+  /* Imágenes de cabecera en móvil */
+  .cabecera-img-contenedor img {
+      height: 200px; /* Altura más pequeña en móvil */
+  }
+
+
+  /* En móvil, los contenedores de imágenes pasan a ser en columna */
+  .contenedor-img {
+    flex-direction: column;
+  }
+  .contenedor-img img {
+      width: 100%;
+      height: 150px; /* Reducción de altura para imágenes de galería en móvil */
+      max-height: none;
+      margin-bottom: 0;
+  }
+
+  /* Portada en móvil */
+  #portada h1 {
+    font-size: 3rem; 
+  }
+
+  #portada p {
+    font-size: 1.2rem;
+  }
+}
+
+/* Ajustes adicionales para la vista móvil */
+@media (max-width: 576px) {
+  header {
+    font-size: 1.2rem;
+  }
+
+  main section {
+    padding: 15px;
+    margin: 10px 5px; 
+  }
+
+  #portada h1 {
+    font-size: 2.2rem; 
+  }
+
+  .hero-content {
+      padding: 20px;
+  }
+
+  .contenedor-sistemas,
+  .contenedor-enfermedad,
+  .grid-scamper,
+  .tipos-mov,
+  .cuadros-hidro {
+    flex-direction: column;
+  }
+}
+/* ================================================= */
+/* ESTILOS DEL MODAL (VENTANA DE IMAGEN AMPLIADA) */
+/* ================================================= */
+
+.modal {
+    display: none; /* Oculto por defecto */
+    position: fixed; 
+    z-index: 2000; /* Asegura que esté por encima de todo */
+    padding-top: 60px; /* Espacio superior */
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    overflow: auto; 
+    background-color: rgba(0,0,0,0.95); /* Fondo negro muy oscuro (efecto lightbox) */
+}
+
+.modal-content {
+    margin: auto;
+    display: block;
+    max-width: 90%;
+    max-height: 85vh; /* Limita la altura para no chocar con el botón de cerrar */
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.5); /* Sombra suave para destacar */
+    animation: zoomIn 0.3s;
+}
+
+/* Animación para el efecto de zoom */
+@keyframes zoomIn {
+    from {transform: scale(0.7);}
+    to {transform: scale(1);}
+}
+
+/* Estilo del botón de cierre (X) */
+.close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: #fff;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.close:hover,
+.close:focus {
+    color: #ff8c00; /* Color de acento al pasar el ratón */
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Opcional: Asegura que el puntero sea una mano sobre las imágenes */
+.cabecera-img-contenedor img,
+.contenedor-img img {
+    cursor: zoom-in;
+}
+/* ================================================= */
+/* 7. ESTILOS DE CONTENIDO INFORMATIVO */
+/* ================================================= */
+
+.contenido-informativo {
+  margin-top: 20px;
+  padding: 20px;
+  background-color: #f0f3f6; /* Gris azulado muy claro */
+  border-left: 5px solid var(--color-acento); /* Barra lateral */
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.contenido-informativo h3 {
+  /* Título principal dentro del bloque */
+  color: var(--color-principal);
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 1.6rem;
+  border-left: none;
+  padding-left: 0;
+  border-bottom: 2px dashed var(--color-principal);
+  padding-bottom: 5px;
+}
+
+.contenido-informativo h4 {
+  /* Subtítulos dentro del bloque */
+  color: var(--color-secundario);
+  margin-top: 20px;
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+}
+
+.contenido-informativo p {
+  margin-bottom: 15px;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.contenido-informativo ul {
+  list-style-type: none; /* Quita los puntos */
+  padding-left: 0;
+}
+
+.contenido-informativo ul li {
+  padding: 8px 0 8px 25px;
+  position: relative;
+  margin-bottom: 5px;
+  border-bottom: 1px dotted var(--color-borde);
+}
+
+.contenido-informativo ul li::before {
+  content: '✨'; /* Emoji como viñeta */
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.8rem;
+}
+
+.cita {
+  font-style: italic;
+  color: var(--color-acento);
+  border-left: 3px solid var(--color-acento);
+  background-color: #fff9e6; /* Fondo claro para la cita */
+  padding: 10px 15px;
+  margin-top: 25px;
+  border-radius: 5px;
+}
